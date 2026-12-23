@@ -18,7 +18,7 @@ import { useWorkspace } from './WorkspaceProvider';
 
 /** "localhost" in the setting means this computer, which from a phone has another address. */
 function socketUrl() {
-  const url = new URL(process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:4000/collab');
+  const url = new URL(process.env.NEXT_PUBLIC_WS_URL);
   if (url.hostname === 'localhost') url.hostname = window.location.hostname;
   return url.href;
 }

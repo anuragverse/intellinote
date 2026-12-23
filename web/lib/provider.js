@@ -97,7 +97,14 @@ export class CollabProvider extends ObservableV2 {
     if (this.destroyed) return;
     this.setState({ role: access.role });
 
-    const socket = new WebSocket(`${this.url}?ticket=${encodeURIComponent(access.ticket)}`);
+    let socket;
+    try {
+      socket = new WebSocket(`${this.url}?ticket=${encodeURIComponent(access.ticket)}`);
+    } catch (error) {
+      console.error('The live editing address is not usable:', error.message);
+      this.retryLater();
+      return;
+    }
     socket.binaryType = 'arraybuffer';
     this.socket = socket;
 

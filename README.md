@@ -138,8 +138,8 @@ copy and sends that to Gemini.
 2. **Server:** use a host that runs a long-lived Node process, such as Render, Railway or Fly.
    Serverless functions cannot hold WebSockets open. Start it with `npm run start -w server`, and set
    `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` and the keys above.
-3. **Web app:** deploy `web/` to Vercel or any Node host. Set these before building:
-   `API_ORIGIN=https://your-server` and `NEXT_PUBLIC_WS_URL=wss://your-server/collab`.
+3. **Web app:** deploy `web/` to Vercel or any Node host. Set `API_ORIGIN=https://your-server` before
+   building. The WebSocket address follows from it.
 
 ## Known limits
 
