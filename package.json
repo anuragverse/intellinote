@@ -1,0 +1,25 @@
+{
+  "name": "intellinote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time collaborative notes with workspaces, roles, AI actions and image understanding.",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "node scripts/setup.js && node scripts/dev.js",
+    "build": "npm run build -w web",
+    "start": "concurrently -k -n api,web -c yellow,cyan \"npm run start -w server\" \"npm run start -w web\"",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "mongodb-memory-server-core": "^12.1.0"
+  }
+}
