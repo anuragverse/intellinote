@@ -25,11 +25,6 @@ If MongoDB does not start on Windows, install the latest
 [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
 (x64), restart the PC and run `npm run dev` again.
 
-### Open it on your phone
-
-Connect the phone to the same Wi-Fi, run `npm run dev`, and open the **Network** address it prints,
-such as `http://192.168.1.20:3000`. If Windows asks, allow Node.js on private networks.
-
 ### Turn on AI and images
 
 Everything else works without keys. To enable these two, edit `server/.env` and restart:
@@ -130,21 +125,3 @@ shared document until someone inserts it.
 Multer keeps the upload in memory, so nothing touches the disk. The server identifies the image from
 its first bytes, allows up to 5 MB, and streams it to Cloudinary. For analysis it fetches a resized
 copy and sends that to Gemini.
-
-## Deploy it
-
-1. **Database:** create a MongoDB Atlas cluster. A standalone MongoDB will not work, because
-   transactions need a replica set.
-2. **Server:** use a host that runs a long-lived Node process, such as Render, Railway or Fly.
-   Serverless functions cannot hold WebSockets open. Start it with `npm run start -w server`, and set
-   `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` and the keys above.
-3. **Web app:** deploy `web/` to Vercel or any Node host. Set `API_ORIGIN=https://your-server` before
-   building. The WebSocket address follows from it.
-
-## Known limits
-
-- Run one server instance. Rooms and tickets are in memory, so scaling out needs a shared layer such
-  as Redis.
-- Offline edits live in the open tab until it reconnects. Closing the tab first loses them, and the
-  browser warns about that.
-- People need an account before you can add them. There are no invitation or password reset emails.
